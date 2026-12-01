@@ -223,6 +223,41 @@ escala: .9
   </div>
 </div>
 
+<h2 class="dcc-doc-h2" id="select-nativo">Select nativo</h2>
+<p class="dcc-doc-p">Sin JavaScript —en React, por ejemplo— el select es un <code>&lt;select class="dcc-input"&gt;</code>.
+  La lista que se abre es la del sistema, pero la flecha es la del kit, la misma del select propio, con
+  el color del tema. Con <code>multiple</code> o <code>size</code> no lleva flecha.</p>
+<div class="dcc-doc-demo">
+  <div class="dcc-demo-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,320px));gap:24px;justify-items:stretch;align-items:start">
+    <div class="dcc-field">
+      <label class="dcc-field__label" for="sn-1">Programa</label>
+      <select class="dcc-input" id="sn-1">
+        <option>Pregrado</option>
+        <option selected>Magíster en Tecnologías de la Información</option>
+        <option>Doctorado</option>
+        <option>Educación Continua</option>
+      </select>
+      <span class="dcc-field__help">Un nombre largo se corta antes de la flecha</span>
+    </div>
+    <div class="dcc-field dcc-field--error">
+      <label class="dcc-field__label" for="sn-2">Sede</label>
+      <select class="dcc-input" id="sn-2" aria-invalid="true" aria-describedby="sn-2-h">
+        <option value="">Elige una sede</option>
+        <option>Beauchef 851</option>
+        <option>Blanco Encalada 2120</option>
+      </select>
+      <span class="dcc-field__help dcc-field__help--error" id="sn-2-h"><svg class="dcc-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-circle-alert"/></svg>Falta la sede</span>
+    </div>
+    <div class="dcc-field">
+      <label class="dcc-field__label" for="sn-3">Semestre</label>
+      <select class="dcc-input" id="sn-3" disabled>
+        <option>Otoño 2026</option>
+      </select>
+      <span class="dcc-field__help">Deshabilitado</span>
+    </div>
+  </div>
+</div>
+
 <h2 class="dcc-doc-h2" id="area-de-texto">Área de texto</h2>
 <div class="dcc-doc-demo">
   <div class="dcc-field" style="max-width:420px">

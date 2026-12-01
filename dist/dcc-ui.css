@@ -1,4 +1,4 @@
-/*! DCC UI Kit 2.8.1 — Departamento de Ciencias de la Computación, U. de Chile
+/*! DCC UI Kit 2.8.2 — Departamento de Ciencias de la Computación, U. de Chile
    Todas las clases van prefijadas con dcc- y las variables con --dcc-, para no
    colisionar con el CSS de la aplicación que lo consume.
    Los íconos requieren la clase .dcc-i en el <svg>. */
@@ -183,6 +183,8 @@
   --dcc-warning-strong: #f0cf8f;
   --dcc-scrim:          rgba(0, 0, 0, .6);
   --dcc-shadow:         0 2px 4px -1px #0000004d, 0 4px 6px -1px #00000066;
+  --dcc-select-arrow:          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c0cfdd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --dcc-select-arrow-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2397abbb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark) {
   [data-dcc-theme="auto"] {
@@ -215,6 +217,8 @@
       --dcc-warning-strong: #f0cf8f;
       --dcc-scrim:          rgba(0, 0, 0, .6);
       --dcc-shadow:         0 2px 4px -1px #0000004d, 0 4px 6px -1px #00000066;
+      --dcc-select-arrow:          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c0cfdd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      --dcc-select-arrow-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2397abbb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     }
 }
 
@@ -1509,6 +1513,12 @@ un botón— hereda blanco. Con el color sólo
   --dcc-radius-md: 8px;         /* tarjetas, tabla, acordeón */
   /* El foco se marca sólo con el borde, sin halo. */
   --dcc-focus-border: var(--dcc-lightblue-default);
+  /* Flecha del <select> nativo: el chevron-down de Lucide, el mismo del select
+     propio. Un SVG en data URI no lee variables CSS, así que el color va
+     escrito —--dcc-fg-accent y --dcc-fg-muted— y el tema oscuro declara los
+     suyos. Si cambia uno de esos dos colores, cambia también acá. */
+  --dcc-select-arrow:          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2340506a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --dcc-select-arrow-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d7c8e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 /* --------------------------------------------------------------------------
@@ -1590,6 +1600,43 @@ textarea.dcc-input { height: auto; min-height: 96px; resize: vertical; }
 
 .dcc-field--error   .dcc-input { border-color: var(--dcc-danger); }
 .dcc-field--success .dcc-input { border-color: var(--dcc-success); }
+
+/* <select> nativo. La lista que se abre es la del sistema, pero la flecha la
+   dibuja el kit: la de Chrome sale con las puntas cortadas, pegada al borde
+   aunque haya padding, y no sigue el color del tema. Va de fondo para no
+   pedirle markup nuevo a quien ya escribe `<select class="dcc-input">`, a 12px
+   del borde y 12px del texto, igual que en `.dcc-combo__button`.
+   El selector lleva `select` y los :not() para ganarle al atajo `background`
+   de `.dcc-input` y de `.dcc-input:disabled`, que borraría la imagen. Con
+   `multiple` o `size` es una lista abierta y no lleva flecha. */
+select.dcc-input:not([multiple]):not([size]) {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 40px;
+  background-image: var(--dcc-select-arrow);
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+  cursor: pointer;
+}
+/* Con el borde de 2px del foco, 1px menos: ni el texto ni la flecha se mueven. */
+select.dcc-input:not([multiple]):not([size]):focus {
+  padding-right: 39px;
+  background-position: right 11px center;
+}
+select.dcc-input:not([multiple]):not([size]):disabled {
+  background-image: var(--dcc-select-arrow-disabled);
+  cursor: not-allowed;
+}
+/* Con colores forzados (alto contraste de Windows) el color de la flecha no se
+   ajustaría al tema del sistema: vuelve la flecha nativa. */
+@media (forced-colors: active) {
+  select.dcc-input:not([multiple]):not([size]) {
+      -webkit-appearance: auto;
+      appearance: auto;
+      background-image: none;
+    }
+}
 
 /* Input con adorno a un lado o a ambos */
 .dcc-input-wrap { position: relative; display: flex; align-items: center; }

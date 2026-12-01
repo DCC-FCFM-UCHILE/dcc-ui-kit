@@ -1,4 +1,4 @@
-/*! DCC UI Kit 2.8.1 — tokens de diseño */
+/*! DCC UI Kit 2.8.2 — tokens de diseño */
 
 :root {
   /* Paleta — nombre en Figma: Grupo/Tono */
@@ -129,6 +129,12 @@
   --dcc-radius-md: 8px;         /* tarjetas, tabla, acordeón */
   /* El foco se marca sólo con el borde, sin halo. */
   --dcc-focus-border: var(--dcc-lightblue-default);
+  /* Flecha del <select> nativo: el chevron-down de Lucide, el mismo del select
+     propio. Un SVG en data URI no lee variables CSS, así que el color va
+     escrito —--dcc-fg-accent y --dcc-fg-muted— y el tema oscuro declara los
+     suyos. Si cambia uno de esos dos colores, cambia también acá. */
+  --dcc-select-arrow:          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2340506a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --dcc-select-arrow-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d7c8e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 :root {

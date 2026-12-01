@@ -1,10 +1,10 @@
-DCC UI Kit 2.8.1 — hashes de integridad (sha384)
+DCC UI Kit 2.8.2 — hashes de integridad (sha384)
 
-dcc-ui.css             sha384-qjeSWPE/8sREuFgtwZkPiIbXMAzZLustsqtd5M1WjwKejK8H4beWhnZfLlDS7Mco
-dcc-ui.min.css         sha384-bLTra+WLriKiLWeEKMG353dGldkF6HNnWYwBFsk0RL12QOuZRd29kU61npj8z1mJ
-dcc-tokens.css         sha384-2XAs356pudXBGI9nwHR8kDKgk6FE+EhgeFFAcSATAn2UQWvCwXhJPOCgY69r6vnB
-dcc-icons.js           sha384-olnd3u4rLP7t6IgSTH5+kL+zMdmsNT8JJzOCmktpBgTuVXehzwGZ4Y2cedq246dP
-dcc-behaviors.js       sha384-8ul5ezzy5LB8sfzQv6Kf06WZ8ud2z0zhff6J8lobnOaEEDQkj8vPQinE+VbH9Tpn
-dcc-behaviors.min.js   sha384-AVi/ag/aXs5eb4XELnbs7tJe/nvRo7wNzOMVQKumwiK/oBparMIqiSEIB+Uw+OLw
-dcc-ui.bundle.js       sha384-QYhDXijxD6WHqkywnG94tgpUPW0k3y9iolY50XmW0JhWuglcaMkR5xSt6g5LM4HR
-dcc-ui.bundle.min.js   sha384-CoquTncRGDFLt9jIcGrSqdWkJ2cubx5+BpGiEKUBzuNGQscOBAfnot4RpSOYVMmL
+dcc-ui.css             sha384-N/2Xe10hg+68ObUJ72/It7prwR6pHuS18rPjbgG0RPp06cHIy+TYklp1Ws0n/7F4
+dcc-ui.min.css         sha384-HS4AQoo+WW4FgOataLa2/tL1GcwcydSWoEb8Be0s3+Cbg8nN9K4fuierlo9TpJah
+dcc-tokens.css         sha384-KcOgOE8U/TpKaB+/d9VuEYVzZXtlUh9wyDoo2hQ91gun8Y7LBV59uWQeSGULmZ+v
+dcc-icons.js           sha384-1DpbSZ1gbmBhkQg/MCCbbGtV7B/hjsU/5UQXQSKUW5JNsYrkyRv9w13Z/o0EAxpM
+dcc-behaviors.js       sha384-GNvLIsJmjYS/hJFA9NVULByU6VphUB5xqFue3vPRbF84hIAlTq6Ow5LZzpVlSng7
+dcc-behaviors.min.js   sha384-tcVmRN0hXUtjdmaWqwrOV7bC6ez4YSi0dArOT7PnQoSXzspJOTqklfNhuhmKFkbM
+dcc-ui.bundle.js       sha384-VyNIqkraUsgZje7VLtYy9gqsUbSkjd+q4lGVw5y+02xE5XllnSHYEObYLs6ZbsNZ
+dcc-ui.bundle.min.js   sha384-s7l9wyOsunyalYpFzn1vkjFLib1oJFLTJjc3CTUJT+lo4X0VVaLsCZSytBLOHbkc

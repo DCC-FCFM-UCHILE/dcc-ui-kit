@@ -98,6 +98,22 @@ const sinOscuro = [...rolesClaros].filter((v) =>
 check(sinOscuro.length === 0, "cada color por rol tiene su valor oscuro" +
   (sinOscuro.length ? ` — faltan: ${sinOscuro.join(", ")}` : ""));
 
+// La flecha del <select> nativo es un SVG en data URI, que no lee variables: su
+// color va escrito y tiene que seguir a --dcc-fg-accent (y a --dcc-fg-muted la
+// deshabilitada) en cada tema. Si alguien cambia esos colores, esto avisa.
+const raices = (cssSinComentarios.match(/:root\s*\{[^}]*\}/g) || []).join(";");
+const valorEn = (bloque, nombre) => (bloque.match(new RegExp(`${nombre}\\s*:\\s*([^;]+)`)) || [])[1]?.trim();
+const resolver = (v) => {
+  const m = v && v.match(/^var\((--dcc-[\w-]+)\)$/);
+  return m ? resolver(valorEn(raices, m[1])) : v?.toLowerCase();
+};
+const colorFlecha = (v) => decodeURIComponent((v || "").match(/stroke='([^']+)'/)?.[1] || "").toLowerCase();
+const flechaSigueAlTema = (bloque) =>
+  colorFlecha(valorEn(bloque, "--dcc-select-arrow")) === resolver(valorEn(bloque, "--dcc-fg-accent")) &&
+  colorFlecha(valorEn(bloque, "--dcc-select-arrow-disabled")) === resolver(valorEn(bloque, "--dcc-fg-muted"));
+check(flechaSigueAlTema(raices) && flechaSigueAlTema(temaFijo || ""),
+  "la flecha del select nativo tiene los colores del tema, en claro y en oscuro");
+
 /* ---------- 3. íconos ---------- */
 console.log("\nÍconos");
 const ids = new Set([...iconos.matchAll(/<g id="(i-[^"]+)"/g)].map((m) => m[1]));

@@ -9,6 +9,22 @@ Para este kit eso significa:
 - **minor** — componentes o variantes nuevas, retrocompatibles.
 - **major** — cambia un nombre de clase, un token, o el markup que una app debe escribir.
 
+## [2.8.2] — 2026-12-01
+
+### Corrige
+
+- **La flecha del `<select>` nativo se veía cortada.** Un `<select class="dcc-input">` dejaba la
+  flecha al navegador: Chrome la dibuja con las puntas cortadas, pegada al borde aunque haya padding
+  y sin el color del tema. Ahora la dibuja el kit: el mismo chevron del select propio, a 12px del
+  borde y del texto, con `--dcc-fg-accent` (y `--dcc-fg-muted` deshabilitado), en claro y en oscuro.
+  No cambia el markup. Con `multiple` o `size` no lleva flecha, y con colores forzados vuelve la del
+  sistema.
+
+### Agrega
+
+- Tokens **`--dcc-select-arrow`** y **`--dcc-select-arrow-disabled`**, la flecha como data URI.
+- La sección **Select nativo** en Campo de texto.
+
 ## [2.8.1] — 2026-10-15
 
 ### Agrega
